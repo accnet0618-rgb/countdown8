@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Countdown – Sorpresa in arrivo</title>
+
+<style>
+    body {
+        font-family: "Georgia", serif;
+        background: radial-gradient(circle at top, #2a003e, #0a0214);
+        color: #f6e8ff;
+        text-align: center;
+        padding-top: 80px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+        color: #f7d7ff;
+        text-shadow: 0 0 8px #a85dff;
+        padding: 0 20px;
+    }
+
+    #timer {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-top: 20px;
+        color: #ffd6fb;
+        text-shadow: 0 0 10px #e58bff;
+    }
+
+    .sub {
+        font-size: 1.3rem;
+        opacity: 0.85;
+        margin-bottom: 25px;
+        padding: 0 20px;
+        line-height: 1.4;
+    }
+
+    .btn-pdf {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 25px;
+        font-size: 1.2rem;
+        color: #fff;
+        background-color: #a85dff;
+        border: none;
+        border-radius: 8px;
+        cursor: not-allowed;
+        opacity: 0.5;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(168, 93, 255, 0.5);
+        transition: all 0.3s ease;
+    }
+
+    .btn-pdf.enabled {
+        cursor: pointer;
+        opacity: 1;
+        box-shadow: 0 6px 15px rgba(193, 126, 255, 0.7);
+    }
+
+    .btn-pdf.enabled:hover {
+        background-color: #c17eff;
+    }
+</style>
+</head>
+<body>
+
+<h1>bello tutto, bello anche l'ascendente. Qua tocca aspettare</h1>
+<div class="sub">Il tuo regalo si svelerà alla fine del conto alla rovescia…</div>
+
+<div id="timer"></div>
+
+<!-- Pulsante per aprire il PDF -->
+<a href="buono-regalo.pdf" target="_blank" id="pdfBtn" class="btn-pdf">Apri il tuo regalo 🎁</a>
+
+<script>
+    // Imposta la deadline per oggi alle 23:30
+    let now = new Date();
+    let deadline = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        23, 30, 0
+    );
+
+    const pdfBtn = document.getElementById("pdfBtn");
+
+    function updateTimer() {
+        let current = new Date().getTime();
+        let diff = deadline - current;
+
+        if (diff <= 0) {
+            document.getElementById("timer").innerHTML = "È il momento! 🎉";
+            clearInterval(counter);
+
+            // Abilita il pulsante
+            pdfBtn.classList.add("enabled");
+            pdfBtn.style.cursor = "pointer";
+            return;
+        }
+
+        let h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        let s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("timer").innerHTML =
+            h + "h " + m + "m " + s + "s";
+    }
+
+    // Blocca l'apertura del PDF se non è ancora il momento
+    pdfBtn.addEventListener("click", function(event) {
+        if (!pdfBtn.classList.contains("enabled")) {
+            event.preventDefault();
+            alert("Il tuo regalo sarà disponibile solo alla fine del countdown!");
+        }
+    });
+
+    updateTimer();
+    let counter = setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
